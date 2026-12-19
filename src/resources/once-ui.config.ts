@@ -17,7 +17,7 @@ import { home, person, social } from "./content";
 import { aesthetics, type AestheticName } from "./aesthetics";
 import { aiSearchBots, aiTrainingBots } from "./aiCrawlers";
 
-// IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
+// TODO(Max): set your domain. IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
 const baseURL: string = "https://magic-portfolio-demo.vercel.app";
 
 const routes: RoutesConfig = {
@@ -34,7 +34,7 @@ const display: DisplayConfig = {
   themeSwitcher: true,
   // Shows a picker that lets visitors try every aesthetic. Handy for a demo,
   // usually off on a real portfolio.
-  aestheticSwitcher: true,
+  aestheticSwitcher: false,
   // Slides the header away while scrolling down a page and brings it back on scroll up.
   // Default: false
   hideHeaderOnScroll: false,
@@ -48,11 +48,11 @@ const protectedRoutes: ProtectedRoutesConfig = {
 
 // The look of the whole site: classic | editorial | swiss | aurora | terminal
 // Each one sets colors, fonts, background and home page layout (see aesthetics.ts).
-const aesthetic: AestheticName = "editorial";
+const aesthetic: AestheticName = "ethereal";
 
 // Fine-tune the aesthetic: anything set here wins over its choices.
 const styleOverrides: Partial<StyleConfig> = {
-  theme: "system", // dark | light | system
+  theme: "dark", // dark | light | system
   // neutral: "gray", // sand | gray | slate | mint | rose | dusk
   // brand: "cyan", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan
   // accent: "red", // same options as brand

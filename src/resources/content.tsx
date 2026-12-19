@@ -2,19 +2,19 @@ import { About, BackToTop, Blog, Gallery, Home, Newsletter, Person, Social, Work
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
-  firstName: "Selene",
-  lastName: "Yu",
-  name: `Selene Yu`,
-  role: "Design Engineer",
+  firstName: "Max",
+  lastName: "Wang",
+  name: `Max Wang`,
+  role: "Robotics Researcher",
   avatar: "/images/avatar.jpg",
-  email: "example@gmail.com",
-  location: "Asia/Jakarta", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English", "Bahasa"], // optional: Leave the array empty if you don't want to display languages
+  email: "you@example.com" /* TODO(Max): public email */,
+  location: "America/Los_Angeles", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
+  languages: ["English", "Chinese"], // optional: Leave the array empty if you don't want to display languages
   locale: "en", // BCP 47 language tag for the HTML lang attribute, e.g., 'en', 'ja', 'zh-TW'
 };
 
 const newsletter: Newsletter = {
-  display: true,
+  display: false,
   title: <>Subscribe to {person.firstName}'s Newsletter</>,
   description: <>My weekly newsletter about creativity and engineering</>,
 };
@@ -48,25 +48,25 @@ const social: Social = [
   {
     name: "GitHub",
     icon: "github",
-    link: "https://github.com/once-ui-system",
+    link: "https://github.com/" /* TODO(Max) */,
     essential: true,
   },
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://www.linkedin.com/company/once-ui/",
+    link: "https://www.linkedin.com/" /* TODO(Max) */,
     essential: true,
   },
   {
-    name: "Instagram",
-    icon: "instagram",
-    link: "https://www.instagram.com/once_ui/",
-    essential: false,
+    name: "Google Scholar",
+    icon: "scholar",
+    link: "https://scholar.google.com/" /* TODO(Max) */,
+    essential: true,
   },
   {
-    name: "Threads",
-    icon: "threads",
-    link: "https://www.threads.com/@once_ui",
+    name: "X",
+    icon: "x",
+    link: "https://x.com/" /* TODO(Max) */,
     essential: true,
   },
   {
@@ -92,9 +92,9 @@ const home: Home = {
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between design and code</>,
+  headline: <>Teaching robots to see, touch and act</>,
   featured: {
-    display: true,
+    display: false,
     title: (
       <Row gap="12" vertical="center">
         <strong className="ml-4">Once UI</strong>{" "}
@@ -108,25 +108,24 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm {person.firstName}, a {person.role.toLowerCase()} at{" "}
+      I'm {person.firstName}, a research assistant at{" "}
       <Text as="span" className="font-xl" weight="strong">
-        ONCE UI
+        Berkeley AI Research
       </Text>
-      , where I craft intuitive user experiences. After hours, I build my own projects.
+      . I work on dexterous manipulation, touch, and agents that run robots.
     </>
   ),
-  availability: "Open to new projects",
+  availability: "Berkeley, CA",
   ticker: [
-    "Design systems",
-    "Interface design",
-    "Prototyping",
-    "Front-end engineering",
-    "Motion",
-    "Developer experience",
+    "Dexterous manipulation",
+    "Tactile sensing",
+    "Egocentric data",
+    "Sim-to-real",
+    "Agentic robotics",
   ],
   contact: {
-    title: "Have a project in mind?",
-    description: "I'm open to new collaborations. Say hi and tell me what you're building.",
+    title: "Get in touch",
+    description: "Happy to talk about research, collaborations and robots.",
     links: ["Email", "LinkedIn", "GitHub"],
   },
   // Headings of the gallery and featured posts sections

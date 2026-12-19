@@ -27,7 +27,7 @@ import {
   PiPaletteDuotone,
 } from "react-icons/pi";
 
-import { SiJavascript, SiNextdotjs, SiFigma, SiSupabase } from "react-icons/si";
+import { SiJavascript, SiNextdotjs, SiFigma, SiSupabase, SiGooglescholar } from "react-icons/si";
 
 import {
   FaDiscord,
@@ -82,6 +82,7 @@ export const iconLibrary = {
   reddit: FaReddit,
   telegram: FaTelegram,
   instagram: FaInstagram,
+  scholar: SiGooglescholar,
 } satisfies Record<string, IconType>;
 
 export type IconLibrary = typeof iconLibrary;

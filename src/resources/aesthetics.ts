@@ -184,6 +184,53 @@ const terminal: Aesthetic = {
   ],
 };
 
-export const aesthetics = { classic, editorial, swiss, aurora, terminal };
+const ethereal: Aesthetic = {
+  label: "Ethereal",
+  description: "Quiet light in the dark: thin type, a cold glow and slow drifting particles.",
+  style: {
+    neutral: "slate",
+    brand: "cyan",
+    accent: "indigo",
+    solid: "contrast",
+    solidStyle: "flat",
+    border: "rounded",
+    surface: "translucent",
+    transition: "all",
+    scaling: "100",
+  },
+  fonts: { heading: "geist", body: "geist", label: "geistMono", code: "geistMono" },
+  vars: {
+    "--font-weight-display-strong": "300",
+    "--font-weight-heading-strong": "400",
+    "--font-size-display-multiplier": "1.1",
+  },
+  css: ".font-display { letter-spacing: -0.03em; } .font-label { letter-spacing: 0.08em; text-transform: uppercase; }",
+  background: {
+    pattern: {
+      mask: { cursor: true, x: 50, y: 0, radius: 90 },
+      gradient: {
+        display: true,
+        opacity: 60,
+        x: 50,
+        y: 0,
+        width: 70,
+        height: 50,
+        tilt: 0,
+        colorStart: "brand-background-strong",
+        colorEnd: "static-transparent",
+      },
+      dots: { display: true, opacity: 20, size: "4", color: "neutral-alpha-medium" },
+    },
+    fx: "particles",
+  },
+  home: [
+    { type: "hero", variant: "centered" },
+    { type: "work", variant: "index" },
+    { type: "posts", variant: "list", range: [1, 3] },
+    { type: "contact" },
+  ],
+};
+
+export const aesthetics = { ethereal, classic, editorial, swiss, aurora, terminal };
 
 export type AestheticName = keyof typeof aesthetics;

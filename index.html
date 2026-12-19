@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Max Wang</title>
+    <meta name="author" content="Max Wang">
+    <meta name="description" content="Max Wang — research assistant at Berkeley AI Research working on dexterous manipulation, touch, and agents that run robots.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta property="og:title" content="Max Wang">
+    <meta property="og:description" content="Research assistant at Berkeley AI Research working on dexterous manipulation, touch, and agents that run robots.">
+    <meta property="og:type" content="website">
+    <!-- TODO(Max): add og:url and og:image once the site has a domain and a photo. -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  </head>
+
+  <body>
+    <main class="page">
+      <header class="bio">
+        <div class="bio-text">
+          <h1 class="name">Max Wang</h1>
+          <!-- TODO(Max): rewrite this bio in your own words. -->
+          <p>
+            I'm a research assistant at <a href="https://bair.berkeley.edu/">Berkeley AI Research (BAIR)</a>, where I work on robots that learn dexterous manipulation from human hands and touch.
+          </p>
+          <p>
+            I'm also interested in agents that run robots: language-model agents that plan experiments, drive real hardware, and use what they see to fix simulation.
+          </p>
+          <p class="bio-links">
+            <!-- TODO(Max): fill in each link; remove any you don't want. -->
+            <a href="#">Email</a> &nbsp;/&nbsp;
+            <a href="#">CV</a> &nbsp;/&nbsp;
+            <a href="#">Scholar</a> &nbsp;/&nbsp;
+            <a href="#">Twitter</a> &nbsp;/&nbsp;
+            <a href="#">GitHub</a>
+          </p>
+        </div>
+        <div class="bio-photo">
+          <!-- TODO(Max): replace with your photo, e.g. images/MaxWang.jpg (square works best). -->
+          <img src="images/profile-placeholder.svg" alt="Max Wang" width="405" height="405">
+        </div>
+      </header>
+
+      <section class="section-header">
+        <h2>Research</h2>
+        <p>
+          I'm interested in robot learning, dexterous manipulation, tactile sensing, and learning from egocentric human data, with simulation in the loop. Papers will appear here.
+        </p>
+      </section>
+
+      <section class="papers">
+      <!--
+        To add a paper, copy this block. Add class="paper highlighted" to highlight it.
+        Thumbnails are 160x160; the optional video plays on hover.
+
+      <article class="paper">
+        <div class="paper-media">
+          <div class="one">
+            <div class="two">
+              <video muted loop playsinline preload="none">
+                <source src="images/PAPER.mp4" type="video/mp4">
+              </video>
+            </div>
+            <img src="images/PAPER.jpg" alt="Paper title" width="160" height="160">
+          </div>
+        </div>
+        <div class="paper-info">
+          <a href="https://arxiv.org/abs/XXXX.XXXXX" class="papertitle">Paper title</a>
+          <div class="paper-authors"><strong>Max Wang</strong>, <a href="#">Coauthor</a></div>
+          <div class="paper-venue"><em>Venue</em>, 2027</div>
+          <div class="paper-links"><a href="#">project page</a> / <a href="#">arXiv</a> / <a href="#">code</a></div>
+          <p class="paper-desc">One sentence on what the paper shows.</p>
+        </div>
+      </article>
+      -->
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          Website template from <a href="https://jonbarron.info/">Jon Barron</a>'s <a href="https://github.com/jonbarron/jonbarron.github.io">source code</a>.
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      document.querySelectorAll('.paper').forEach(function(card) {
+        var thumb = card.querySelector('.one');
+        if (!thumb) return;
+        var video = thumb.querySelector('.two video');
+        if (video && window.matchMedia('(hover: hover)').matches) {
+          card.addEventListener('mouseenter', function() { video.play().catch(function() {}); });
+          card.addEventListener('mouseleave', function() { video.pause(); });
+        }
+        var moved = false;
+        thumb.addEventListener('touchstart', function() { moved = false; }, {passive: true});
+        thumb.addEventListener('touchmove', function() { moved = true; }, {passive: true});
+        thumb.addEventListener('touchend', function() {
+          if (moved) return;
+          var active = !card.classList.contains('hover-active');
+          document.querySelectorAll('.paper.hover-active').forEach(function(other) {
+            other.classList.remove('hover-active');
+            var ov = other.querySelector('.two video');
+            if (ov) ov.pause();
+          });
+          if (active) {
+            card.classList.add('hover-active');
+            if (video) video.play().catch(function() {});
+          }
+        }, {passive: true});
+      });
+    </script>
+  </body>
+</html>
